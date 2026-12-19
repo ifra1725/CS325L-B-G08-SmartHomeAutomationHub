@@ -75,12 +75,18 @@ Comparison data and chart are saved in `graphs/bankers_deadlock_results.csv` and
 ```
 Generates `m6_results.csv` and `m6_graph.svg` in the working directory; saved results are in `graphs/page_replacement_results.csv` and `graphs/page_replacement_comparison.svg`.
 
-**Extra Feature — Emergency Mode (Enabled vs Disabled):**
+**Extra Feature — Emergency Mode Benchmark:**
 ```bash
 ./build/Desktop-Debug/bin/EmergencyBenchmark
 python3 graphs/plot_emergency_comparison.py
 ```
 Outputs `graphs/emergency_mode_results.csv` and `graphs/emergency_mode_comparison.png`.
+
+Enabled mode sends one POSIX signal to the responder process group.
+Disabled mode sends three individual POSIX signals, one to each responder.
+Both modes measure elapsed time until all three responders acknowledge.
+This benchmark uses isolated responder processes, not the complete GUI or
+physical device response pipeline.
 
 ### 4. Build & Test `xv6-riscv`
 
